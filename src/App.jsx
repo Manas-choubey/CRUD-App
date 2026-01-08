@@ -7,22 +7,30 @@ const App = () => {
   const [editId, setEditId] = useState(null);
 
   const handleSubmit = () => {
-    if (!firstName || !lastName) return;
+    if (!firstName || !lastName) 
+      return;
 
     if (editId !== null) {
       const updatedUsers = users.map((user) => {
         if (user.id === editId) {
-          return { ...user, firstName, lastName };
+          return { 
+            ...user,
+            firstName:firstName, 
+            lastName:lastName,};
         }
         return user;
       });
       setUsers(updatedUsers);
       setEditId(null);
     } else {
-      setUsers([
-        ...users,
-        { id: Date.now(), firstName, lastName }
-      ]);
+      const newUser = {
+        id: Date.now(),
+        firstName: firstName,
+        lastName: lastName
+
+      }
+      setUsers([...users,newUser])
+      
     }
 
     setFirstName("");
@@ -36,7 +44,8 @@ const App = () => {
   };
 
   const handleDelete = (id) => {
-    setUsers(users.filter((user) => user.id !== id));
+    const filteredUsers = users.filter((user) => user.id!== id);
+    setUsers(filteredUsers);
   };
 
   
